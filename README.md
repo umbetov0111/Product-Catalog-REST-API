@@ -32,7 +32,7 @@
 ## 3. Быстрый запуск
 
 ```bash
-git clone <URL_ВАШЕГО_GITHUB_РЕПОЗИТОРИЯ>
+git clone https://github.com/umbetov0111/Product-Catalog-REST-API
 cd product-catalog-api
 npm install
 cp .env.example .env
@@ -96,7 +96,7 @@ Seed создаёт пользователей только для локаль�
 
 В проекте пять связанных/предметных моделей: `User`, `Category`, `Product`, `ProductCharacteristic`, `Stock`. Модель `User` нужна для обязательной аутентификации и ролей. `Product` связан с `Category` через внешний ключ `categoryId`, с характеристиками связью 1:N и с остатком связью 0..1.
 
-![ER-диаграмма базы данных](docs/erd.svg)
+![ER-диаграмма базы данных](docs/erd.png)
 
 Исходная схема находится в [`prisma/schema.prisma`](prisma/schema.prisma).
 
