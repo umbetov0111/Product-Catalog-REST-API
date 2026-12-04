@@ -1,0 +1,11 @@
+{
+  "info": { "name": "Product Catalog API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }, { "key": "token", "value": "" }],
+  "item": [
+    { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ivan Petrov\",\n  \"email\": \"ivan@example.com\",\n  \"password\": \"StrongPass123!\"\n}" }, "url": "{{baseUrl}}/api/auth/register" } },
+    { "name": "Login admin", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@catalog.local\",\n  \"password\": \"Admin123!\"\n}" }, "url": "{{baseUrl}}/api/auth/login" } },
+    { "name": "List products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products" } },
+    { "name": "Create product (admin)", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demo Monitor\",\n  \"slug\": \"demo-monitor\",\n  \"sku\": \"DEMO-MON-01\",\n  \"price\": 89990,\n  \"categoryId\": 1,\n  \"stock\": { \"quantity\": 5 }\n}" }, "url": "{{baseUrl}}/api/products" } }
+  ]
+}
